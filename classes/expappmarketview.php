@@ -56,6 +56,37 @@ class expAppMarketView
         eZExecution::cleanExit();
     }
 
+    /**
+     * The buyer's account and the seller area check their own policy (they are in PolicyOmitList): a visitor who is
+     * not signed in gets pages/signin.tpl, which says what the area is for, with the sign-in form (back to the area
+     * afterwards) and the way to register or become a seller; a signed-in user without the policy gets the kernel's
+     * access error, as before.
+     *
+     * @param eZModule $module
+     * @param string $function the market policy function the area needs (buy, sell)
+     * @param string $area account or seller
+     * @return array|null the module result to return, or null when the user may go on
+     */
+    public static function gate( $module, $function, $area )
+    {
+        $user = eZUser::currentUser();
+        if ( !$user || !$user->isRegistered() )
+        {
+            $programs = (array) expAppMarket::setting( 'Partner', 'ProgramURL', array() );
+            $store = expAppMarket::store();
+            return self::page( 'signin', array(
+                'area' => $area,
+                'redirect' => '/market/' . $area,
+                'partner_program' => expAppMarket::partnerProgram(),
+                'partner_url' => isset( $programs[$store] ) ? (string) $programs[$store] : '',
+            ), $area === 'seller' ? 'Sell in the store' : 'Your apps and licenses' );
+        }
+        $access = $user->hasAccessTo( 'market', $function );
+        if ( !isset( $access['accessWord'] ) || $access['accessWord'] === 'no' )
+            return $module->handleError( eZError::KERNEL_ACCESS_DENIED, 'kernel' );
+        return null;
+    }
+
     public static function userID()
     {
         $user = eZUser::currentUser();
