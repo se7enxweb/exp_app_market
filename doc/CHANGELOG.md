@@ -12,3 +12,5 @@
 - Added: Unit tests and a local sandbox of the payment providers for end-to-end tests.
 - Renamed: The mail table's column `sensitive` is `is_sensitive`: SENSITIVE is a reserved word in MariaDB and MySQL,
   so the table could not be created there (the schema test now checks those reserved words).
+- Updated: The console commands find the installation when the extension is a symbolic link to a folder outside it
+  (a site repository's extension folder): they use the folder the command runs in.
