@@ -18,7 +18,8 @@ class expAppMarketView
     {
         $tpl = eZTemplate::factory();
         $http = eZHTTPTool::instance();
-        $flash = $http->hasSessionVariable( 'AppMarketFlash' ) ? (array) $http->sessionVariable( 'AppMarketFlash' ) : array();
+        // only in a session that exists: the default forceStart opened a session, and its cookie, for every visitor
+        $flash = $http->hasSessionVariable( 'AppMarketFlash', false ) ? (array) $http->sessionVariable( 'AppMarketFlash' ) : array();
         if ( $flash )
             $http->removeSessionVariable( 'AppMarketFlash' );
         $tpl->setVariable( 'page', $page );
@@ -116,7 +117,7 @@ class expAppMarketView
     public static function token( $purchaseID )
     {
         $http = eZHTTPTool::instance();
-        $tokens = $http->hasSessionVariable( 'AppMarketClaims' ) ? (array) $http->sessionVariable( 'AppMarketClaims' ) : array();
+        $tokens = $http->hasSessionVariable( 'AppMarketClaims', false ) ? (array) $http->sessionVariable( 'AppMarketClaims' ) : array();
         return isset( $tokens[(int) $purchaseID] ) ? (string) $tokens[(int) $purchaseID] : '';
     }
 
