@@ -178,8 +178,8 @@ class expAppMarketSchema
             ),
             'expmkt_mail' => array(
                 'fields' => array(
-                    'attempts' => $int, 'body' => $text, 'created' => $int, 'id' => $auto, 'job_id' => $int,
-                    'last_error' => $varchar( 500 ), 'recipient' => $varchar( 255 ), 'sensitive' => $int, 'sent' => $int,
+                    'attempts' => $int, 'body' => $text, 'created' => $int, 'id' => $auto, 'is_sensitive' => $int,
+                    'job_id' => $int, 'last_error' => $varchar( 500 ), 'recipient' => $varchar( 255 ), 'sent' => $int,
                     'state' => $varchar( 16, 'queued' ), 'subject' => $varchar( 255 ),
                 ),
                 'indexes' => array( 'PRIMARY' => $primary, 'expmkt_mail_state' => $index( 'state', 'created' ) ),

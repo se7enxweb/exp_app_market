@@ -10,3 +10,5 @@
   reviews, mail through expqueue, support tickets, the seller dashboard, the App Market tab of the administration.
 - Added: Tables on MySQL/MariaDB, PostgreSQL, SQLite, Oracle and MongoDB; console commands; the daily timer.
 - Added: Unit tests and a local sandbox of the payment providers for end-to-end tests.
+- Renamed: The mail table's column `sensitive` is `is_sensitive`: SENSITIVE is a reserved word in MariaDB and MySQL,
+  so the table could not be created there (the schema test now checks those reserved words).
