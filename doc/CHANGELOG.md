@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Added: bundles (promotion 24): an app lists the other packages one purchase opens (expmkt_app.bundle, app --bundle=a/b,c/d);
+  its license key covers all of them, the app page and market/api/app show them, and the claim names them so a
+  buyer's App Store keeps the key for each. Table upgrade: the column expmkt_app.bundle (sql/<engine>/upgrade.sql).
+- Added: market/api/app, the public lookup of what the store sells of a package, for a site's Buy button.
+- Updated: the return to a buyer's site puts the claim token where its address names {claim}.
 ## 1.0.0 (not released yet; shown to the owner first)
 
 - Added: The App Market for the store sites: pricing models (one-time, subscription, free with paid support, tiers),

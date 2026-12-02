@@ -36,6 +36,7 @@ CREATE TABLE expmkt_seller (
 
 CREATE TABLE expmkt_app (
   billing_interval varchar(8) NOT NULL DEFAULT '',
+  bundle longtext,
   compat longtext,
   coupons longtext,
   created int(11) NOT NULL DEFAULT '0',

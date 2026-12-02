@@ -35,6 +35,7 @@ CREATE  INDEX expmkt_seller_state ON expmkt_seller  ( store, state );
 CREATE  UNIQUE INDEX expmkt_seller_user ON expmkt_seller  ( store, user_id );
 CREATE TABLE expmkt_app (
   billing_interval varchar(8) NOT NULL DEFAULT '',
+  bundle longtext,
   compat longtext,
   coupons longtext,
   created INTEGER(11) NOT NULL DEFAULT '0',

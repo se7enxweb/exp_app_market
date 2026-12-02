@@ -31,7 +31,7 @@ if ( (string) $Params['Action'] === 'app' && in_array( $_SERVER['REQUEST_METHOD'
             'price_text' => (string) $app->priceText(), 'currency' => (string) $app->attribute( 'currency' ),
             'warranty_days' => (int) $app->attribute( 'warranty_days' ), 'support_channel' => (string) $app->attribute( 'support_channel' ),
             'support_hours' => (int) $app->attribute( 'support_hours' ), 'upgrade_policy' => (string) $app->attribute( 'upgrade_policy' ),
-            'guarantees' => array_values( $app->guarantees() ), 'on_sale' => (bool) $app->onSale(),
+            'guarantees' => array_values( $app->guarantees() ), 'on_sale' => (bool) $app->onSale(), 'bundle' => $app->bundle(),
         ),
         'page_url' => expAppMarket::url( 'market/app/' . $id ),
         'buy_url' => expAppMarket::url( 'market/buy/' . $id ),
@@ -52,7 +52,7 @@ switch ( (string) $Params['Action'] )
             $license = $purchase->license();
             expAppMarketEvent::add( 'claim', array( 'ref_id' => (int) $purchase->attribute( 'id' ), 'app_id' => (int) $app->attribute( 'id' ),
                                                     'ip_hash' => expAppMarket::ipHash( $_SERVER['REMOTE_ADDR'] ?? '' ) ) );
-            expAppMarketView::json( array( 'ok' => true, 'package' => (string) $app->attribute( 'package_name' ), 'title' => (string) $app->attribute( 'title' ),
+            expAppMarketView::json( array( 'ok' => true, 'package' => (string) $app->attribute( 'package_name' ), 'bundle' => $app->bundle(), 'title' => (string) $app->attribute( 'title' ),
                                            'key' => $claim['key'], 'registry' => (string) $license->attribute( 'registry' ),
                                            'license' => array( 'kind' => (string) $license->attribute( 'kind' ), 'period_end' => (int) $license->attribute( 'period_end' ) ) ) );
         }

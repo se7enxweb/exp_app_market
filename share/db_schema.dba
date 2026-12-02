@@ -14,6 +14,11 @@ $schema = array (
         'not_null' => '1',
         'default' => '',
       ),
+      'bundle' => 
+      array (
+        'type' => 'longtext',
+        'default' => false,
+      ),
       'compat' => 
       array (
         'type' => 'longtext',

@@ -48,6 +48,7 @@ CREATE SEQUENCE IF NOT EXISTS expmkt_app_id_seq
   CACHE 1;
 CREATE TABLE IF NOT EXISTS expmkt_app (
   billing_interval character varying(8) DEFAULT ''::character varying NOT NULL,
+  bundle text,
   compat text,
   coupons text,
   created integer DEFAULT 0 NOT NULL,

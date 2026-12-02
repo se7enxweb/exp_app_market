@@ -67,7 +67,7 @@ class expAppMarketSchema
             ),
             'expmkt_app' => array(
                 'fields' => array(
-                    'billing_interval' => $varchar( 8 ), 'compat' => $text, 'coupons' => $text, 'created' => $int,
+                    'billing_interval' => $varchar( 8 ), 'bundle' => $text, 'compat' => $text, 'coupons' => $text, 'created' => $int,
                     'currency' => $varchar( 3, 'USD' ), 'description' => $text, 'featured' => $int, 'guarantee' => $text,
                     'hidden_reason' => $varchar( 255 ), 'id' => $auto, 'listed' => $int, 'major_version' => $int,
                     'modified' => $int, 'package_name' => $varchar( 191 ), 'price' => $int, 'pricing_model' => $varchar( 16, 'one_time' ),

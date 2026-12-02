@@ -55,6 +55,7 @@ END;
 /
 CREATE TABLE expmkt_app (
   billing_interval VARCHAR2(8),
+  bundle CLOB,
   compat CLOB,
   coupons CLOB,
   created INTEGER DEFAULT 0 NOT NULL,
