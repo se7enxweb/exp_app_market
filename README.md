@@ -54,3 +54,5 @@ to browse and install; the registry is [exp_package_registry](https://github.com
 ## License
 
 GNU General Public License v2.0 or later. Copyright (C) 1998 - 2026 Exponential Foundation and 7x.
+
+**Official status:** Officially Supported for Exponential 6.
