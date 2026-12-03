@@ -51,3 +51,12 @@ allow list, and no package every installation already has. See exp_app_store's d
 
 The market states its own status like every package should: `extra.exponential.status` in composer.json,
 `'Official status'` (and `'Replaced by'` for a deprecated package) in ezinfo.php, `<status>` in extension.xml.
+
+## Listing requests
+
+`market/listing` is where a signed-in user asks for a package to be listed in the App Store: `vendor/name` and why.
+Each request opens a staff ticket (`[Support] StaffQueue`). The Requests tab of the administration
+(`market/admin/requests`, policy market/admin) lists the requests with what the App Store says of each package now, and
+records the steps: reviewed (type, status, code, tests; the findings in the note), approved (only after the owner
+approved the package and it is on exp_app_store's `ApprovedPackages[]`), refused. The queue is kept in the event record
+(`expmkt_event`, types `listing_request` and `listing_step`); there is no table and no setting of its own.

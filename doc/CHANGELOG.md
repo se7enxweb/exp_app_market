@@ -2,6 +2,13 @@
 
 ## 1.0.3 (2026-12-03)
 
+- Added: listing requests, the way a package gets into the App Store (owner, 2026-12-03): a signed-in user asks for a
+  package at market/listing (vendor/name and why, one open request per package, a staff ticket); the staff record the
+  review (type, status, code, tests) or a refusal on the new Requests tab of the administration (market/admin/requests),
+  which shows what the App Store says of the package now; "approved" is recorded after the owner approved it and the
+  package is on exp_app_store's ApprovedPackages[]. Kept in the event record (listing_request, listing_step), no new
+  table.
+- Added: market/api/app answers the package's Composer type from the local registry, for the App Store's type gate.
 - Added: exp_app_market states its official status (Supported) in composer.json (extra.exponential.status), ezinfo.php
   ('Official status', 'Replaced by') and extension.xml (<status>), the fields the App Store's display rules read.
 - Updated: doc/CONFIGURATION.md says where the store's lists are filtered: the market lists no apps of its own to visitors
