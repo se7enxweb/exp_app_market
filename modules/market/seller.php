@@ -54,7 +54,18 @@ if ( in_array( $tab, array( 'connect', 'connected', 'reconnect' ), true ) )
     }
     catch ( expAppMarketException $e )
     {
-        expAppMarketView::flash( $e->getMessage(), 'bad' );
+        // Stripe refuses accounts in the seller's country for this platform (cross-border payouts not enabled on the
+        // platform): nothing the seller can do; the store's staff get a ticket
+        if ( $seller && preg_match( '/cross-border|recipient ToS|not supported for platforms/i', $e->getMessage() ) )
+        {
+            expAppMarketEvent::add( 'stripe_connect_refused', array( 'seller_id' => (int) $seller->attribute( 'id' ), 'data' => mb_substr( $e->getMessage(), 0, 900 ) ) );
+            expAppMarketSupport::staffTicket( 'appmarket-stripe-country-' . (int) $seller->attribute( 'id' ), 'Stripe Connect refused for seller ' . (int) $seller->attribute( 'id' ),
+                'Stripe did not open a connected account in ' . $seller->attribute( 'country' ) . ' for the store\'s platform: ' . $e->getMessage()
+                . "\nEnable cross-border payouts for the platform in the Stripe dashboard (Connect settings), then tell the seller to press Connect Stripe again." );
+            expAppMarketView::flash( 'Stripe cannot open a payout account in your country for this store yet. The store has been told and will let you know when to press "Connect Stripe" again; your sales are kept for you meanwhile.', 'warn' );
+        }
+        else
+            expAppMarketView::flash( $e->getMessage(), 'bad' );
         return $Module->redirectTo( '/market/seller/profile' );
     }
 }
