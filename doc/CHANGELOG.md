@@ -40,6 +40,9 @@
 - Updated: Table upgrade: expmkt_seller.invite_hash, invite_expires, provisional, support_email, stripe_state,
   stripe_checked; expmkt_app.summary_de, description_de, screenshots; the table expmkt_vatcheck (`install-schema`).
 - Updated: `preview --seller-country=<XX>` shows a checkout as if the seller were in that country (nothing stored).
+- Fixed: A screenshot is sent without closing the output buffers (Velocity held the worker until its request timeout).
+- Fixed: A seller whose country Stripe refuses for the store's platform (cross-border payouts not enabled) gets a clear
+  message, and the store's staff a ticket.
 
 
 ## 1.0.1 (2026-12-02)
