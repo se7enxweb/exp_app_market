@@ -15,6 +15,8 @@
   would be divided (the tax line, the fee, the commission and its rate, the seller's share), without a purchase or a
   payment, drafts included.
 - Added: The seller dashboard's overview shows the store commission that applies to the seller.
+- Updated: `status` lists the sellers (commission and whether it is their own, the partner requirement, what keeps
+  them from selling) and the apps by id, without personal data, for the staff commands that name them.
 - Updated: Table upgrade: the columns expmkt_seller.commission_override, commission_set and partner_waived
   (`install-schema` adds them; sql/<engine>/upgrade.sql). Existing sellers keep the level's rate.
 - Updated: MONEY.md, SELLERS.md, COMMANDS.md and the seller guide in English and German describe the own commission,

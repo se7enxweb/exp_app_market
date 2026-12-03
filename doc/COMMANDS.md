@@ -17,7 +17,7 @@ a failure.
 | `preview <vendor/name> --country=<XX> [--vat-id=] [--fee=]` | what a checkout would charge and how it would be divided, no payment (drafts too) |
 | `refund-sent <refund id> <transaction id>` | record a crypto refund the operator sent (checked on the chain) |
 | `security open <app id> --note=` / `security fixed <report id> --version=` | security reports and their deadline |
-| `status` | the store at a glance |
+| `status` | the store at a glance, with the sellers (commission, partner, what is missing) and apps by id |
 
 ## The daily timer
 

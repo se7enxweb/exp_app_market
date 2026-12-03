@@ -32,7 +32,7 @@ class expAppMarketCommand
                             '[country:][vat-id:][tier:][coupon:][provider:][fee:]', array( 'fee' => 'the payment fee in minor units (default: the provider\'s FeePercent and FeeFixed)' ) ),
         'refund-sent' => array( 'Records the transaction of a crypto refund the operator sent: refund-sent <refund id> <transaction id>', '', array() ),
         'security' => array( 'Security reports: security open <app id> --note=<text> | security fixed <report id> --version=<version>', '[note:][version:]', array() ),
-        'status' => array( 'Sellers, apps, purchases, licenses, refunds, payouts and whether paid sales are on', '', array() ),
+        'status' => array( 'Sellers, apps, purchases, licenses, refunds, payouts and whether paid sales are on; the sellers and apps by id', '', array() ),
     );
 
     /** @var eZCLI */
@@ -467,6 +467,18 @@ class expAppMarketCommand
                          'expmkt_refund' => 'refund requests', 'expmkt_payout' => 'payouts', 'expmkt_review' => 'reviews', 'expmkt_invoice' => 'invoices',
                          'expmkt_mail' => 'mails' ) as $table => $label )
             $this->cli->output( sprintf( '%-16s %d', $label, $count( $table ) ) );
+        // the sellers by id (the staff commands name them so), without personal data
+        foreach ( expAppMarketSeller::fetchWhere( array( 'store' => expAppMarket::store() ), array( 'id' => 'asc' ), 0, 1000 ) as $s )
+        {
+            $missing = $s->missing();
+            $this->cli->output( sprintf( 'seller %d: user %d, %s, commission %s %% (%s), partner %s%s', (int) $s->attribute( 'id' ), (int) $s->attribute( 'user_id' ),
+                                         $s->attribute( 'state' ), $s->commissionPercent(), $s->hasOwnCommission() ? 'own' : 'level',
+                                         $s->partnerWaived() ? 'waived' : ( $s->partnerActive() ? 'active' : 'required' ),
+                                         $missing ? '; missing: ' . implode( ', ', $missing ) : '; can sell' ) );
+        }
+        foreach ( expAppMarketApp::fetchWhere( array( 'store' => expAppMarket::store() ), array( 'id' => 'asc' ), 0, 1000 ) as $a )
+            $this->cli->output( sprintf( 'app %d: %s, seller %d, %s, review %s, %s', (int) $a->attribute( 'id' ), $a->attribute( 'package_name' ),
+                                         (int) $a->attribute( 'seller_id' ), $a->attribute( 'state' ), $a->attribute( 'review_state' ), $a->priceText() ) );
         return 0;
     }
 }
